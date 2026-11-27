@@ -16,19 +16,19 @@ export const FeaturedWork: React.FC = () => {
           {/* Handwritten Eyebrow */}
           <div className="flex items-center space-x-2 mb-2">
             <span className="font-handwriting text-2xl md:text-3xl text-crayon-pink font-bold transform -rotate-2">
-              explore my work!
+              the hits!
             </span>
             <CurvedArrow direction="down-right" className="w-10 h-6 text-ink/60" />
           </div>
 
           <h2 className="font-sans text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight text-ink">
-            FEATURED WORKS
+            FEATURED CONTENT
           </h2>
         </div>
 
         <div className="flex items-center space-x-3">
           <span className="font-mono text-xs uppercase tracking-widest font-bold text-ink/60 bg-paper-surface border border-ink px-3 py-1.5 rounded-sm shadow-brutal-sm">
-            4 EDITORIAL CASE STUDIES
+            {PROJECTS_DATA.length} REELS, POSTS & CAMPAIGNS
           </span>
           <HandDrawnStar size={24} color="#f7c948" className="animate-spin-slow" />
         </div>

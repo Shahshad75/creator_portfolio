@@ -3,6 +3,8 @@ import { motion } from 'framer-motion';
 import { ArrowUpRight, Sparkles } from 'lucide-react';
 import { ProjectItem } from '../types/portfolio';
 import { TapeStrip } from './common/TapeStrip';
+import { PosterThumbnail } from './common/PosterThumbnail';
+import { CREATOR } from '../data/portfolioData';
 
 interface ProjectCardProps {
   project: ProjectItem;
@@ -138,36 +140,30 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onSelect, ind
             <span
               className={`inline-flex items-center space-x-2 px-5 py-2.5 rounded-sm border-2 font-mono text-xs font-bold uppercase tracking-wider shadow-brutal-sm group-hover:shadow-brutal transition-all ${theme.btn}`}
             >
-              <span>VIEW PROJECT</span>
+              <span>VIEW BREAKDOWN</span>
               <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
             </span>
 
             <span className="font-handwriting text-base font-bold opacity-75 hidden sm:inline -rotate-2">
-              click for case study ✎
+              tap for the stats ✎
             </span>
           </div>
         </div>
 
         {/* Right Column: Taped Image / Mockup Area */}
         <div className="lg:col-span-6 flex justify-center">
-          <div className="relative w-full max-w-lg">
+          <div className="relative w-full max-w-[300px] sm:max-w-[320px]">
             {/* Secondary Tape Accent */}
-            <TapeStrip color="cream" position="top-center" rotation="-rotate-2" label="SPEC_VIEW" />
+            <TapeStrip color="cream" position="top-center" rotation="-rotate-2" label="REEL" />
 
             {/* Polaroid frame wrapping the SVG placeholder */}
             <div className="bg-paper-surface p-3 sm:p-4 pb-6 sm:pb-8 border-2 border-ink rounded-sm shadow-brutal transform group-hover:rotate-1 group-hover:scale-[1.02] transition-transform duration-300">
-              <div className="aspect-[16/10] w-full border-2 border-ink/40 bg-paper-dark relative overflow-hidden flex items-center justify-center">
-                <img
-                  src="/assets/projects/projectPlaceholder.svg"
-                  alt={`${project.title} Placeholder`}
-                  className="w-full h-full object-cover"
-                />
-              </div>
+              <PosterThumbnail poster={project.poster} handle={CREATOR.handle} />
 
               {/* Polaroid Bottom Caption */}
               <div className="mt-3 flex items-center justify-between px-1">
                 <span className="font-handwriting text-base font-bold text-ink">
-                  {project.title} · preview draft
+                  @_shahshad___ · reel
                 </span>
                 <span className="font-mono text-[10px] text-ink/60 uppercase">
                   [FIG_0{index + 1}]

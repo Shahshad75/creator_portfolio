@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowUp } from 'lucide-react';
+import { CREATOR } from '../data/portfolioData';
 
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
@@ -12,10 +13,10 @@ export const Footer: React.FC = () => {
         {/* Left Column: Monogram & Identity */}
         <div className="text-center md:text-left space-y-1">
           <div className="font-mono text-sm font-bold tracking-wider text-ink uppercase">
-            YOUR NAME
+            {CREATOR.displayName}
           </div>
           <div className="font-mono text-xs text-ink/60 uppercase tracking-widest">
-            CREATIVE PROFESSIONAL
+            {CREATOR.handle} · {CREATOR.platform}
           </div>
         </div>
 
@@ -24,11 +25,14 @@ export const Footer: React.FC = () => {
           <a href="#about" className="hover:text-crayon-pink transition-colors">
             ABOUT
           </a>
-          <a href="#work" className="hover:text-crayon-pink transition-colors">
-            CASE STUDY
+          <a href="#content" className="hover:text-crayon-pink transition-colors">
+            CONTENT
           </a>
-          <a href="#playground" className="hover:text-crayon-pink transition-colors">
-            PLAYGROUND
+          <a href="#work" className="hover:text-crayon-pink transition-colors">
+            WORK
+          </a>
+          <a href="#collabs" className="hover:text-crayon-pink transition-colors">
+            COLLABS
           </a>
           <a href="#contact" className="hover:text-crayon-pink transition-colors">
             CONTACT
@@ -38,11 +42,11 @@ export const Footer: React.FC = () => {
         {/* Right Column: Handwritten Note & Scroll to Top */}
         <div className="flex items-center space-x-4">
           <span className="font-handwriting text-lg text-ink/70 -rotate-2">
-            "made with curiosity" ✎
+            "made for the feed" ✎
           </span>
 
           <span className="font-mono text-xs text-ink/50">
-            © 2026
+            © {CREATOR.year}
           </span>
 
           <button

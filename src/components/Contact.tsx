@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Send, Mail, MapPin, Sparkles, ArrowRight } from 'lucide-react';
-import { CONTACT_DATA } from '../data/portfolioData';
+import { CONTACT_DATA, CREATOR } from '../data/portfolioData';
 import { TapeStrip } from './common/TapeStrip';
 import { CurvedArrow, PushPin } from './common/HandDoodles';
 
@@ -11,7 +11,7 @@ export const Contact: React.FC = () => {
       <div className="relative bg-paper-surface border-4 border-ink p-6 sm:p-10 md:p-16 rounded-sm shadow-brutal-xl overflow-hidden">
         {/* Decorative Tape Pieces */}
         <TapeStrip color="pink" position="top-left" rotation="-rotate-6" label="INBOX" />
-        <TapeStrip color="yellow" position="bottom-right" rotation="rotate-3" label="REPLY_24H" />
+        <TapeStrip color="yellow" position="bottom-right" rotation="rotate-3" label="REPLY_48H" />
 
         {/* Large Decorative Header */}
         <div className="text-center max-w-3xl mx-auto space-y-4 mb-12">
@@ -40,7 +40,7 @@ export const Contact: React.FC = () => {
             <div className="p-6 bg-crayon-yellow border-2 border-ink rounded-sm shadow-brutal space-y-4">
               <div className="flex items-center justify-between">
                 <span className="font-mono text-xs uppercase font-bold text-ink/70 tracking-widest">
-                  DIRECT EMAIL INBOX
+                  COLLAB INQUIRIES
                 </span>
                 <PushPin color="#ff4d8d" />
               </div>
@@ -58,7 +58,7 @@ export const Contact: React.FC = () => {
                   className="inline-flex items-center space-x-2 bg-ink text-paper-surface border-2 border-ink px-5 py-2.5 rounded-sm shadow-brutal-sm hover:shadow-brutal font-mono text-xs uppercase font-bold tracking-wider transition-all"
                 >
                   <Mail className="w-4 h-4 text-crayon-yellow" />
-                  <span>DROP A LINE</span>
+                  <span>SEND A BRIEF</span>
                 </motion.a>
 
                 <button
@@ -90,26 +90,28 @@ export const Contact: React.FC = () => {
               <TapeStrip color="mint" position="top-right" rotation="rotate-12" />
               <div className="w-36 h-36 mx-auto bg-paper-dark border border-ink/40 rounded-sm overflow-hidden flex items-center justify-center">
                 <img
-                  src="/assets/images/profilePlaceholder.svg"
-                  alt="Contact Profile Placeholder"
+                  src={CREATOR.profileImage}
+                  alt={`${CREATOR.displayName} profile photo`}
                   className="w-full h-full object-cover"
                 />
               </div>
               <div className="mt-2 font-handwriting text-sm font-bold text-ink">
-                YOUR NAME · 2026
+                {CREATOR.handle}
               </div>
             </div>
 
             {/* Social Links List */}
             <div className="w-full pt-2">
               <div className="font-mono text-[10px] uppercase font-bold tracking-widest text-ink/50 mb-2">
-                [CONNECT WITH ME ELSEWHERE]
+                [FIND ME HERE]
               </div>
               <div className="flex flex-wrap justify-center gap-2">
                 {CONTACT_DATA.socials.map((soc) => (
                   <a
                     key={soc.name}
                     href={soc.url}
+                    target="_blank"
+                    rel="noreferrer"
                     className="font-mono text-xs px-2.5 py-1 bg-paper border border-ink/40 rounded-sm hover:bg-crayon-yellow hover:border-ink font-bold text-ink transition-colors flex items-center space-x-1"
                   >
                     <span>{soc.name}</span>

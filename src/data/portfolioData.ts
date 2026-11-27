@@ -1,306 +1,425 @@
-import { ProjectItem, ExperimentItem, SkillCategory, CapabilityItem } from '../types/portfolio';
+/**
+ * ⭐ ALL PORTFOLIO CONTENT LIVES HERE ⭐
+ *
+ * Everything wrapped in [BRACKETS] or marked "PLACEHOLDER" is sample content —
+ * replace it with your own name, handle, stats, posts and brand collabs.
+ * Images: drop files into /public/assets/... and point the paths below at them.
+ */
+import { ProjectItem, ExperimentItem, SkillCategory, CapabilityItem, BrandItem } from '../types/portfolio';
 
-export const HERO_DATA = {
-  label: "my name is",
-  nameLine1: "MUHAMMAD",
-  nameLine2: "FEROS",
-  nameLine3: "FAZALUDEEN",
-  headline: "I DESIGN THINGS THAT GET OUT OF YOUR WAY.",
-  subHeadline: "I design, build, and prototype thoughtful software that balances creative exploration with rigorous product craft.",
-  role: "AI/ML ENGINEER",
-  location: "KOZHIKODE, INDIA",
-  availability: "OPEN TO NEW WORK",
-  stickyNotes: [
-    { text: "MADE THINGS", color: "yellow", rotation: "-rotate-3", position: "top-left" },
-    { text: "SWEAT THE DETAILS", color: "pink", rotation: "rotate-2", position: "top-right" },
-    { text: "OPEN TO NEW WORK", color: "mint", rotation: "-rotate-2", position: "bottom-left" },
-    { text: "GOOD PROBLEMS", color: "cyan", rotation: "rotate-3", position: "bottom-right" },
-  ]
+// ─── Identity ────────────────────────────────────────────────────────────────
+export const CREATOR = {
+  firstName: "SHAH",
+  lastName: "SHAD",
+  displayName: "SHAHSHAD",
+  handle: "@_shahshad___",
+  instagramUrl: "https://www.instagram.com/_shahshad___/",
+  niche: "MALAYALAM REELS",
+  platform: "CONTENT CREATOR · CALICUT",
+  location: "CALICUT, KERALA",
+  year: "2026",
+  availability: "OPEN FOR BRAND COLLABS",
+  profileImage: "/assets/images/profile.jpg",
 };
 
+// ─── Hero ────────────────────────────────────────────────────────────────────
+export const HERO_DATA = {
+  label: "hey, i'm",
+  intro:
+    "Malayalam relatable reels 😂 — office life, day vlogs, treks & Calicut vibes. New reel every day 🎬",
+  stats: [
+    { value: "20.7K", label: "Followers" },
+    { value: "13M", label: "Reel views · 90 days" },
+    { value: "3.6M", label: "Viewers · 90 days" },
+    { value: "7+", label: "Brand collabs" },
+  ],
+  stickyNotes: [
+    { text: "NEW REEL EVERY DAY", color: "yellow" as const, tag: "CONSISTENCY" },
+    { text: "CALICUT VIBES", color: "cyan" as const, tag: "HOME" },
+    { text: "OFFICE · TREKS · VLOGS", color: "pink" as const, tag: "CONTENT" },
+  ],
+  footnote: "hit follow, it's free",
+};
+
+// ─── About ───────────────────────────────────────────────────────────────────
 export const ABOUT_DATA = {
   eyebrow: "about me!",
-  title: "what's up",
-  lead: "I'm a creative professional who enjoys turning complicated ideas into simple experiences.",
+  quote:
+    "\"If it happened at the office, on a trek or with the gang, it's probably a reel by now.\"",
   paragraphs: [
-    "Most days are spent sitting at the intersection of creative editorial design, interactive systems, and deliberate product architecture. I believe the best digital work feels tactile, human, and immediately obvious—even when the engineering beneath it was anything but.",
-    "Rather than treating software like disposable wireframes, I approach each interface like a physical publication: prioritizing clear hierarchy, typography rhythm, deliberate motion, and resilient craft."
+    "I'm Shahshad, a content creator from Calicut making Malayalam relatable reels — the chaos of office life as a software developer, day vlogs, weekend treks, and the everyday moments with friends and family.",
+    "I post a new reel every day. My audience comes for the comedy and stays because it feels like their own group chat — that's the kind of content I make for brands too: native, funny and made for Malayali audiences.",
   ],
-  callout: "Currently exploring high-polish web experiences, generative tooling, and expressive design systems.",
+  callout: "Last 90 days: 138 reels, 13M views and 737K shares — and still posting every day.",
   tags: [
-    "Interaction",
-    "Prototyping",
-    "Research",
-    "Motion",
-    "Systems"
+    { label: "Relatable Reels", color: "bg-crayon-yellow" },
+    { label: "Office Life", color: "bg-crayon-mint" },
+    { label: "Day Vlogs", color: "bg-crayon-pinkSoft" },
+    { label: "Travel & Treks", color: "bg-crayon-cyan" },
+    { label: "Malayalam", color: "bg-crayon-orange" },
   ],
   principles: [
     {
       number: "01",
-      title: "Questions before pixels",
-      body: "Before opening a canvas or writing code, understand who it serves and what problem genuinely matters."
+      title: "Hook in 3 seconds",
+      body: "Every reel earns its first second. If it doesn't stop the scroll, it doesn't ship.",
     },
     {
       number: "02",
-      title: "Design for real stress",
-      body: "Interfaces should remain calm and effortless when users are distracted, rushed, or on spotty connections."
+      title: "Relatable over perfect",
+      body: "If my audience says \"this is literally me\", the reel did its job.",
     },
     {
       number: "03",
-      title: "Craft in the open",
-      body: "Great products emerge from cross-disciplinary experiments, honest feedback loops, and shared curiosity."
-    }
-  ]
+      title: "Every single day",
+      body: "A new reel daily — consistency is how the community keeps growing.",
+    },
+  ],
+  photos: [
+    // PLACEHOLDER — replace with real behind-the-scenes photos
+    { id: "PHOTO_01_SETUP", label: "SHOOT DAY / PHOTO 01", caption: "where the reels get made" },
+    { id: "PHOTO_02_BTS", label: "ON THE TRAIL / PHOTO 02", caption: "weekend trek mode" },
+  ],
+  sticker: "✎ \"new reel every day 🎬\"",
 };
 
+// ─── What I create (content formats) ────────────────────────────────────────
 export const CAPABILITIES_DATA: CapabilityItem[] = [
   {
     number: "01",
-    title: "DESIGN",
-    tagline: "Interaction systems, editorial art direction & typography",
+    title: "REELS",
+    tagline: "Short-form video: trends, tutorials, storytelling & day-in-the-life",
     accentColor: "bg-crayon-yellow text-ink border-ink",
-    rotation: "-rotate-1"
+    rotation: "-rotate-1",
   },
   {
     number: "02",
-    title: "BUILD",
-    tagline: "Component architectures, modern web apps & micro-animations",
+    title: "CAROUSELS",
+    tagline: "Swipeable posts: tips, guides & photo dumps people save",
     accentColor: "bg-crayon-mint text-ink border-ink",
-    rotation: "rotate-2"
+    rotation: "rotate-2",
   },
   {
     number: "03",
-    title: "THINK",
-    tagline: "Product strategy, user empathy, rapid validation & scope clarity",
-    accentColor: "bg-crayon-pink text-ink border-ink",
-    rotation: "-rotate-2"
+    title: "STORIES",
+    tagline: "Daily behind-the-scenes, polls, Q&As & link stickers",
+    accentColor: "bg-crayon-pink text-white border-ink",
+    rotation: "-rotate-2",
   },
   {
     number: "04",
-    title: "SOLVE",
-    tagline: "Edge cases, messy legacy flows, state handling & accessibility",
+    title: "UGC",
+    tagline: "Product-focused content for brands to run on their own channels",
     accentColor: "bg-crayon-cyan text-ink border-ink",
-    rotation: "rotate-1"
-  }
+    rotation: "rotate-1",
+  },
 ];
 
+// ─── Featured work (reels / posts / campaigns) ──────────────────────────────
+// Real reels from @_shahshad___ — view counts as of Nov 2026. Thumbnails are
+// poster-style: edit `poster` (colour, text, cut-out) per reel.
 export const PROJECTS_DATA: ProjectItem[] = [
   {
-    id: "project-01",
-    projectNumber: "PROJECT 01",
-    title: "PROJECT NAME ONE",
-    category: "PRODUCT DESIGN / WEB APPLICATION",
-    date: "JAN 12, 2026",
-    shortDescription: "A comprehensive design system and modular user platform built for frictionless daily interaction.",
+    id: "reel-pamb",
+    projectNumber: "FEATURED 01",
+    title: "BROO NINAK PAMB, KEERI NEH OKKE ISHTAANOO...",
+    category: "REEL / RELATABLE COMEDY",
+    date: "2026",
+    shortDescription: "My most-watched reel so far — a relatable Malayalam comedy bit that crossed a million views.",
     cardTheme: "dark",
     rotation: "-rotate-1",
-    tags: ["Interaction Design", "Design Systems", "Web App"],
+    tags: ["Comedy", "Relatable", "Viral"],
     metrics: [
-      { label: "Completion Rate", value: "+46%" },
-      { label: "Flow Redundancy", value: "−50%" },
-      { label: "Adoption", value: "Global Rollout" }
+      { label: "Views", value: "1.4M" },
+      { label: "Format", value: "Reel" },
+      { label: "Language", value: "Malayalam" },
     ],
-    overview: "This project tackled complex customer workflows by stripping away decorative noise and introducing a crisp, tactile UI hierarchy.",
-    problem: "Users were navigating fragmented screens with inconsistent navigation and cognitive fatigue across multi-step processes.",
-    approach: "Audited every touchpoint, drafted physical wireframes, and introduced a cohesive component system with clear focal points.",
-    process: [
-      "Discovery & Workflow Mapping",
-      "Tactile Paper Prototyping",
-      "Interactive High-Fidelity Specs",
-      "Front-End Engineering Sync & Delivery"
+    facts: [
+      { label: "FORMAT", value: "Reel" },
+      { label: "TYPE", value: "Organic" },
+      { label: "VIEWS", value: "1.4M" },
+      { label: "PLATFORM", value: "Instagram" },
     ],
-    result: "Reduced task completion times by 46% while eliminating duplicate steps across the core workflow.",
-    technologies: ["React", "TypeScript", "Tailwind CSS", "Framer Motion", "Figma"],
-    imagePlaceholderId: "IMG_PROJ_01"
+    overview: "My most-watched reel so far — a relatable Malayalam comedy bit that crossed a million views.",
+    problem: "One of those everyday conversations every Malayali has had at least once — made into a reel.",
+    approach: "Car-seat selfie format, meme cut-ins and a sharp text hook so the joke lands in the first second.",
+    process: ["Idea & hook", "Shoot", "Edit & audio", "Post & reply to comments"],
+    result: "1.4M views — my biggest reel to date.",
+    technologies: ["Instagram Reels", "Malayalam", "Trending audio"],
+    link: "https://www.instagram.com/_shahshad___/reel/Db3vhoqy_ey/",
+    poster: {
+      color: "#1f4fd1",
+      kicker: "1.4M views on",
+      title: ["PAMB", "vs KEERI"],
+      tagline: "Of course it went viral...",
+      cutout: "/assets/cutouts/pamb.png",
+      views: "1.4M",
+    },
+    imagePlaceholderId: "IMG_POST_01",
   },
   {
-    id: "project-02",
-    projectNumber: "PROJECT 02",
-    title: "PROJECT NAME TWO",
-    category: "FINTECH / CONSUMER PLATFORM",
-    date: "FEB 04, 2026",
-    shortDescription: "Transforming ambiguous financial management into an approachable, transparent daily ritual.",
+    id: "reel-anuv-pov",
+    projectNumber: "FEATURED 02",
+    title: "POV: ANUV JAIN CONCERT KAZHINJU VANNAVAN",
+    category: "REEL / OFFICE LIFE",
+    date: "2026",
+    shortDescription: "The day after the Anuv Jain concert, back at the office desk — a POV every concert-goer felt.",
     cardTheme: "yellow",
     rotation: "rotate-1",
-    tags: ["Mobile UX", "Data Visualization", "Strategy"],
+    tags: ["Office Life", "POV", "Trend"],
     metrics: [
-      { label: "User Retention", value: "+38%" },
-      { label: "Active Usage", value: "2.4×" },
-      { label: "Sentiment", value: "4.9 / 5.0" }
+      { label: "Views", value: "444K" },
+      { label: "Format", value: "Reel" },
+      { label: "Language", value: "Malayalam" },
     ],
-    overview: "An editorial-first consumer app designed to help users track shared finances without stress or spreadsheet fatigue.",
-    problem: "Most financial tools feel like tedious accounting ledgers, discouraging casual users and causing abandonment.",
-    approach: "Centered the interface on a singular 'at-a-glance' balance card with immediate actions and plain-language summaries.",
-    process: [
-      "User Diary Studies",
-      "Typography & Contrast Exploration",
-      "Micro-interaction & Feedback Tuning",
-      "Production Deployment"
+    facts: [
+      { label: "FORMAT", value: "Reel" },
+      { label: "TYPE", value: "Organic" },
+      { label: "VIEWS", value: "444K" },
+      { label: "PLATFORM", value: "Instagram" },
     ],
-    result: "Boosted 90-day retention by 38% and significantly increased organic referrals.",
-    technologies: ["React Native", "TypeScript", "Tailwind", "SVG Charts"],
-    imagePlaceholderId: "IMG_PROJ_02"
+    overview: "The day after the Anuv Jain concert, back at the office desk — a POV every concert-goer felt.",
+    problem: "Riding the buzz around Anuv Jain's Kochi show with a relatable post-concert office moment.",
+    approach: "Simple POV setup at the office, concert footage on the laptop and an instantly readable caption hook.",
+    process: ["Idea & hook", "Shoot", "Edit & audio", "Post & reply to comments"],
+    result: "444K views and a pinned favourite on the profile.",
+    technologies: ["Instagram Reels", "Malayalam", "Trending audio"],
+    link: "https://www.instagram.com/_shahshad___/reel/Df1wLJ5g7SG/",
+    poster: {
+      color: "#e6287a",
+      kicker: "the day after the",
+      title: ["ANUV JAIN", "CONCERT"],
+      tagline: "...and straight back to office 💻",
+      cutout: "/assets/cutouts/anuv.png",
+      views: "444K",
+    },
+    imagePlaceholderId: "IMG_POST_02",
   },
   {
-    id: "project-03",
-    projectNumber: "PROJECT 03",
-    title: "PROJECT NAME THREE",
-    category: "DEV TOOLS / WORKSPACE EXPERIENCE",
-    date: "MAR 10, 2025",
-    shortDescription: "An onboarding pipeline and documentation suite that empowers new team members to ship on day one.",
+    id: "reel-office-sad",
+    projectNumber: "FEATURED 03",
+    title: "IF YOU SEE ME SAD...",
+    category: "REEL / OFFICE LIFE",
+    date: "2026",
+    shortDescription: "An office-life reel every working Malayali related to — my second most-watched reel.",
     cardTheme: "white",
     rotation: "-rotate-1",
-    tags: ["Dev Experience", "Information Architecture"],
+    tags: ["Office Life", "Relatable", "Viral"],
     metrics: [
-      { label: "Setup Velocity", value: "+62%" },
-      { label: "Support Tickets", value: "−44%" },
-      { label: "Self-Serve", value: "94%" }
+      { label: "Views", value: "945K" },
+      { label: "Format", value: "Reel" },
+      { label: "Language", value: "Malayalam" },
     ],
-    overview: "Rethought the developer onboarding sequence into a guided, gamified checklist with real-time status indicators.",
-    problem: "New developers encountered outdated wikis, broken environments, and prolonged onboarding friction.",
-    approach: "Designed a clean browser workbench that verifies environment health and highlights the immediate next step.",
-    process: [
-      "Internal Developer Interviews",
-      "CLI to UI State Mapping",
-      "Interactive Prototype Testing",
-      "Documentation Architecture"
+    facts: [
+      { label: "FORMAT", value: "Reel" },
+      { label: "TYPE", value: "Organic" },
+      { label: "VIEWS", value: "945K" },
+      { label: "PLATFORM", value: "Instagram" },
     ],
-    result: "Average time-to-first-commit dropped from five days to under four hours.",
-    technologies: ["Vite", "React", "Node.js", "Design Tokens"],
-    imagePlaceholderId: "IMG_PROJ_03"
+    overview: "An office-life reel every working Malayali related to — my second most-watched reel.",
+    problem: "The small, painfully relatable moments of a day at the office.",
+    approach: "Straight-to-camera at the desk with ID tag on, a one-line text hook and perfect comic timing.",
+    process: ["Idea & hook", "Shoot", "Edit & audio", "Post & reply to comments"],
+    result: "945K views.",
+    technologies: ["Instagram Reels", "Malayalam", "Office"],
+    link: "https://www.instagram.com/_shahshad___/reel/DetFUPtSP0G/",
+    poster: {
+      color: "#6d28d9",
+      kicker: "office life",
+      title: ["IF YOU", "SEE ME SAD"],
+      tagline: "Every Monday, honestly 🥲",
+      cutout: "/assets/cutouts/office.png",
+      views: "945K",
+    },
+    imagePlaceholderId: "IMG_POST_03",
   },
   {
-    id: "project-04",
-    projectNumber: "PROJECT 04",
-    title: "PROJECT NAME FOUR",
-    category: "DATA VISUALIZATION / EDITORIAL TOOL",
-    date: "NOV 18, 2025",
-    shortDescription: "Synthesizing complex metrics into clean, human-scale summaries for creative decision makers.",
+    id: "reel-netravati",
+    projectNumber: "FEATURED 04",
+    title: "NETRAVATI TREK",
+    category: "REEL / TRAVEL & TREKS",
+    date: "2026",
+    shortDescription: "A cinematic trek reel from the Netravati peak — big views, bigger views.",
     cardTheme: "mint",
     rotation: "rotate-2",
-    tags: ["Creative Direction", "Analytics", "Prototyping"],
+    tags: ["Travel", "Trek", "Cinematic"],
     metrics: [
-      { label: "Weekly Visits", value: "3.1×" },
-      { label: "Insights Generated", value: "10k+" },
-      { label: "Clarity Score", value: "98%" }
+      { label: "Views", value: "350K" },
+      { label: "Format", value: "Reel" },
+      { label: "Language", value: "Malayalam" },
     ],
-    overview: "A bespoke analytics dashboard that presents high-dimensional creative metrics with editorial clarity.",
-    problem: "Excessive metrics and unformatted raw tables caused executive decision paralysis.",
-    approach: "Structured data into magazine-style summary cards with progressive disclosure for deep-dive explorers.",
-    process: [
-      "Information Hierarchy Audit",
-      "Color-Coded Semantic Signals",
-      "Component Library Integration",
-      "Performance Optimization"
+    facts: [
+      { label: "FORMAT", value: "Reel" },
+      { label: "TYPE", value: "Organic" },
+      { label: "VIEWS", value: "350K" },
+      { label: "PLATFORM", value: "Instagram" },
     ],
-    result: "Tripled active weekly engagement and transformed complex data into actionable creative takeaways.",
-    technologies: ["React", "TypeScript", "D3 / Canvas", "Tailwind CSS"],
-    imagePlaceholderId: "IMG_PROJ_04"
-  }
+    overview: "A cinematic trek reel from the Netravati peak — big views, bigger views.",
+    problem: "Taking the audience along on a weekend trek to Netravati.",
+    approach: "Wide landscape shots, smooth walking transitions and trending audio to match the vibe.",
+    process: ["Idea & hook", "Shoot", "Edit & audio", "Post & reply to comments"],
+    result: "350K views — my top travel reel.",
+    technologies: ["Instagram Reels", "Travel", "Trending audio"],
+    link: "https://www.instagram.com/_shahshad___/reel/De7mvniza3a/",
+    poster: {
+      color: "#0f8a4a",
+      kicker: "weekend mode",
+      title: ["NETRAVATI", "PEAK"],
+      tagline: "Office on Friday. Mountains on Sunday.",
+      cutout: "/assets/cutouts/netravati.png",
+      views: "350K",
+    },
+    imagePlaceholderId: "IMG_POST_04",
+  },
 ];
 
+// ─── Brand collaborations ────────────────────────────────────────────────────
+export const BRANDS_DATA: BrandItem[] = [
+  { name: "SANFE", type: "WOMEN'S CARE", url: "https://sanfe.in/", logo: "/assets/brands/sanfe.png" },
+  { name: "FLO MATTRESS", type: "SLEEP & HOME", url: "https://www.flomattress.com/", logo: "/assets/brands/flo.svg" },
+  { name: "SKYFORD AVIATION", type: "AVIATION ACADEMY", url: "https://www.skyfordaviation.in/", logo: "/assets/brands/skyford.png" },
+  { name: "FULVA", type: "SWEETS & GIFTING", url: "https://www.fulva.in/", logo: "/assets/brands/fulva.png" },
+  { name: "SHOEDEN", type: "HOME · KERALA", url: "https://shoedenkerala.in/", logo: "/assets/brands/shoeden.webp" },
+  { name: "BASE42", type: "STREETWEAR", url: "https://www.base42.in/", logo: "/assets/brands/base42.jpg" },
+  { name: "PARFUM & CO", type: "FRAGRANCE", url: "https://parfumandcompany.com/", logo: "/assets/brands/parfum.png" },
+];
+
+// ─── Content series (recurring formats on your page) ────────────────────────
 export const EXPERIMENTS_DATA: ExperimentItem[] = [
   {
-    id: "exp-01",
+    id: "series-01",
     number: "01",
-    title: "EXPERIMENT 01",
-    category: "PHYSICAL COMPUTING / CANVAS",
-    year: "2026",
-    note: "tactile physics sandbox",
-    rotation: "-rotate-2"
+    title: "DAY VLOGS",
+    category: "A DAY IN MY LIFE",
+    year: "ONGOING",
+    note: "a normal day as a software developer",
+    rotation: "-rotate-2",
+    link: "https://www.instagram.com/_shahshad___/reel/Df6j4CJAYHv/",
+    poster: {
+      color: "#f06414",
+      kicker: "a normal day as a",
+      title: ["SOFTWARE", "DEVELOPER"],
+      tagline: "Day vlogs from my 9 to 5",
+      cutout: "/assets/cutouts/dayvlog.png",
+    },
   },
   {
-    id: "exp-02",
+    id: "series-02",
     number: "02",
-    title: "EXPERIMENT 02",
-    category: "GENERATIVE TYPOGRAPHY",
-    year: "2026",
-    note: "algorithmic variable letterforms",
-    rotation: "rotate-1"
+    title: "OFFICE LIFE",
+    category: "RELATABLE WORK REELS",
+    year: "ONGOING",
+    note: "9 to 5, but make it funny",
+    rotation: "rotate-1",
+    link: "https://www.instagram.com/_shahshad___/reel/DeXg3gcTuJ8/",
+    poster: {
+      color: "#d62839",
+      kicker: "send this to your",
+      title: ["OFFICE", "BESTIE"],
+      tagline: "Office life, but funnier",
+      cutout: "/assets/cutouts/office-friend.png",
+      views: "637K",
+    },
   },
   {
-    id: "exp-03",
+    id: "series-03",
     number: "03",
-    title: "EXPERIMENT 03",
-    category: "MICRO-INTERACTIONS",
-    year: "2025",
-    note: "spring physics toggle states",
-    rotation: "-rotate-1"
+    title: "TRAVEL & TREKS",
+    category: "WEEKEND TRIPS & HIKES",
+    year: "ONGOING",
+    note: "netravati & beyond",
+    rotation: "-rotate-1",
+    link: "https://www.instagram.com/_shahshad___/reel/De9VS7JSX3n/",
+    poster: {
+      color: "#0e7490",
+      kicker: "travel & treks",
+      title: ["WITH THE", "GANG"],
+      tagline: "Hills, trails & transitions",
+      cutout: "/assets/cutouts/trek-gang.png",
+      views: "83.3K",
+    },
   },
   {
-    id: "exp-04",
+    id: "series-04",
     number: "04",
-    title: "EXPERIMENT 04",
-    category: "CREATIVE SOUND DESIGN",
-    year: "2025",
-    note: "web audio interface feedback",
-    rotation: "rotate-2"
-  }
+    title: "FRIENDS & FAMILY",
+    category: "GANG, MOVIES & FITCHECKS",
+    year: "ONGOING",
+    note: "the usual suspects",
+    rotation: "rotate-2",
+    link: "https://www.instagram.com/_shahshad___/reel/DePCtGLS-RY/",
+    poster: {
+      color: "#1d4ed8",
+      kicker: "fitcheck with",
+      title: ["THE", "FAMILY"],
+      tagline: "Friends & family, unfiltered",
+      cutout: "/assets/cutouts/family.png",
+      views: "108K",
+    },
+  },
 ];
 
+// ─── Services / media kit ────────────────────────────────────────────────────
 export const SKILLS_DATA: SkillCategory[] = [
   {
-    categoryName: "DESIGN CRAFT",
-    accentColor: "border-crayon-yellow bg-crayon-yellowLight/50",
-    skills: [
-      "Visual Design",
-      "Interaction Design",
-      "Design Systems",
-      "Typography & Layout",
-      "Prototyping",
-      "Motion Design"
-    ]
+    categoryName: "SPONSORED CONTENT",
+    accentColor: "border-ink bg-crayon-yellow",
+    skills: ["Sponsored Reel", "Story set (3 frames)", "Carousel post", "Link-in-bio placement"],
   },
   {
-    categoryName: "ENGINEERING",
-    accentColor: "border-crayon-mint bg-crayon-mint/20",
-    skills: [
-      "TypeScript & React",
-      "Tailwind CSS",
-      "Modern Web APIs",
-      "Framer Motion",
-      "Component Architecture",
-      "Performance & a11y"
-    ]
+    categoryName: "UGC PACKAGES",
+    accentColor: "border-ink bg-crayon-mint",
+    skills: ["Product demo video", "Unboxing", "Testimonial-style ad", "Raw footage + edits"],
   },
   {
-    categoryName: "PRODUCT & STRATEGY",
-    accentColor: "border-crayon-pink bg-crayon-pinkSoft/50",
-    skills: [
-      "User Research",
-      "User Journey Mapping",
-      "Rapid Prototyping",
-      "Information Architecture",
-      "Usability Testing",
-      "Problem Framing"
-    ]
+    categoryName: "PARTNERSHIPS",
+    accentColor: "border-ink bg-crayon-pinkSoft",
+    skills: ["Brand ambassador", "Product launches", "Giveaways", "Event coverage"],
   },
   {
-    categoryName: "TOOLS & ENVIRONMENT",
-    accentColor: "border-crayon-cyan bg-crayon-cyan/20",
-    skills: [
-      "Figma & FigJam",
-      "Vite & Node.js",
-      "Git & GitHub",
-      "Storybook",
-      "Chrome DevTools",
-      "Terminal Craft"
-    ]
-  }
+    categoryName: "AUDIENCE SNAPSHOT",
+    accentColor: "border-ink bg-crayon-cyan",
+    // PLACEHOLDER — fill in from Instagram Insights
+    skills: ["Age 18–34: 83%", "62% men · 38% women", "Top cities: Tirur, Calicut, Kochi", "India 82.5% · UAE 4%"],
+  },
 ];
 
-export const CONTACT_DATA = {
-  eyebrow: "LET'S TALK",
-  heading: "Got a project, a hard problem, or just want to say hi?",
-  body: "Tell me what you're building. Whether you need end-to-end design direction, an interactive prototype, or help unknotting a messy product problem—let's make something thoughtful.",
-  email: "hello@yourdomain.com",
-  location: "CITY, COUNTRY (UTC+0)",
-  availability: "AVAILABLE FOR SELECT PROJECTS",
-  socials: [
-    { name: "GITHUB", url: "#" },
-    { name: "TWITTER / X", url: "#" },
-    { name: "LINKEDIN", url: "#" },
-    { name: "READ.CV", url: "#" }
-  ]
+// ─── Account insights (Instagram, 28 Aug – 26 Nov 2026) ─────────────────────
+export const INSIGHTS_DATA = {
+  period: "LAST 90 DAYS · 28 AUG – 26 NOV 2026",
+  stats: [
+    { value: "13M", label: "Reel views" },
+    { value: "3.6M", label: "Unique viewers" },
+    { value: "522K", label: "Likes" },
+    { value: "737K", label: "Shares" },
+    { value: "28K", label: "Saves" },
+    { value: "9.3K", label: "Comments" },
+    { value: "138", label: "Reels posted" },
+    { value: "20.7K", label: "Followers" },
+  ],
+  ageRanges: [
+    { label: "13–17", value: 4.1 },
+    { label: "18–24", value: 46.8 },
+    { label: "25–34", value: 36.3 },
+    { label: "35–44", value: 9.3 },
+    { label: "45+", value: 3.5 },
+  ],
+  gender: { men: 62.2, women: 37.8 },
+  topCities: ["Tirur 11.7%", "Calicut 7.1%", "Kochi 6.4%", "Bengaluru 5.9%", "Chennai 4.7%"],
+  topCountries: ["India 82.5%", "UAE 4.0%", "Bangladesh 2.2%", "Pakistan 2.1%", "Saudi Arabia 1.2%"],
 };
 
+// ─── Contact ─────────────────────────────────────────────────────────────────
+export const CONTACT_DATA = {
+  eyebrow: "LET'S COLLAB",
+  heading: "Got a brand, a product, or an idea we should make together?",
+  body: "Send over a short brief — product, timeline and deliverables — and I'll get back with ideas and my media kit. DMs on Instagram work too.",
+  email: "shahshadak75@gmail.com",
+  location: "CALICUT, KERALA (IST)",
+  availability: "OPEN FOR BRAND COLLABS",
+  socials: [
+    { name: "INSTAGRAM", url: "https://www.instagram.com/_shahshad___/" },
+    { name: "REELS", url: "https://www.instagram.com/_shahshad___/reels/" },
+    { name: "EMAIL", url: "mailto:shahshadak75@gmail.com" },
+  ],
+};

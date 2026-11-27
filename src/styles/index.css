@@ -5,10 +5,10 @@
 :root {
   --color-paper: #f5f3ed;
   --color-ink: #181511;
-  --color-yellow: #f7c948;
-  --color-pink: #ff4d8d;
-  --color-cyan: #99b6ff;
-  --color-mint: #9de5c1;
+  --color-yellow: #ffd60a;
+  --color-pink: #ff2e88;
+  --color-cyan: #5cc8ff;
+  --color-mint: #3ddc97;
   --color-orange: #ff6a35;
 
   /* Background Grid Dimensions - Single Source of Truth for CSS & Canvas */

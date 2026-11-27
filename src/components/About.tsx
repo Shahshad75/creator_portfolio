@@ -47,7 +47,7 @@ export const About: React.FC = () => {
           <div className="relative p-6 sm:p-8 bg-paper-surface border-2 border-ink rounded-sm shadow-brutal">
             <TapeStrip color="yellow" position="top-right" rotation="rotate-3" label="NOTE" />
             <p className="font-handwriting text-2xl sm:text-3xl font-bold leading-relaxed text-ink mb-4">
-              "I build thoughtful things, obsess over the details, and enjoy turning complicated problems into simple experiences."
+              {ABOUT_DATA.quote}
             </p>
             <div className="space-y-4 font-sans text-base md:text-lg text-ink-light leading-relaxed border-t border-ink/10 pt-4">
               {ABOUT_DATA.paragraphs.map((p, i) => (
@@ -69,16 +69,10 @@ export const About: React.FC = () => {
           {/* Colorful Capability / Skill Labels */}
           <div>
             <div className="font-mono text-xs font-bold uppercase tracking-wider text-ink/60 mb-3">
-              [DISCIPLINE TAGS]
+              [WHAT I'M INTO]
             </div>
             <div className="flex flex-wrap gap-2 sm:gap-3">
-              {[
-                { label: 'Interaction', color: 'bg-crayon-yellow' },
-                { label: 'Prototyping', color: 'bg-crayon-mint' },
-                { label: 'Research', color: 'bg-crayon-pinkSoft' },
-                { label: 'Motion', color: 'bg-crayon-cyan' },
-                { label: 'Systems', color: 'bg-crayon-tan' },
-              ].map((skill, idx) => (
+              {ABOUT_DATA.tags.map((skill, idx) => (
                 <motion.span
                   key={skill.label}
                   whileHover={{ scale: 1.08, rotate: idx % 2 === 0 ? 2 : -2 }}
@@ -93,7 +87,7 @@ export const About: React.FC = () => {
           {/* Three Principles Cards */}
           <div className="mt-8 space-y-4">
             <div className="font-mono text-xs font-bold uppercase tracking-wider text-ink/60">
-              [CORE PRINCIPLES]
+              [HOW I CREATE]
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {ABOUT_DATA.principles.map((pr) => (
@@ -121,9 +115,9 @@ export const About: React.FC = () => {
           {/* First Taped Photograph */}
           <div className="w-full max-w-sm">
             <ImagePlaceholder
-              id="PHOTO_01_WORKSPACE"
-              label="WORKSPACE / PHOTO 01"
-              caption="my creative setup & tools"
+              id={ABOUT_DATA.photos[0].id}
+              label={ABOUT_DATA.photos[0].label}
+              caption={ABOUT_DATA.photos[0].caption}
               aspectRatio="square"
               variant="polaroid"
               tape="pink"
@@ -135,9 +129,9 @@ export const About: React.FC = () => {
           {/* Second Taped Photograph */}
           <div className="w-full max-w-sm -mt-4 sm:-mt-6">
             <ImagePlaceholder
-              id="PHOTO_02_STUDIO"
-              label="SKETCHBOOK / PHOTO 02"
-              caption="tactile notes & whiteboards"
+              id={ABOUT_DATA.photos[1].id}
+              label={ABOUT_DATA.photos[1].label}
+              caption={ABOUT_DATA.photos[1].caption}
               aspectRatio="video"
               variant="polaroid"
               tape="yellow"
@@ -148,7 +142,7 @@ export const About: React.FC = () => {
 
           {/* Handwritten Annotation Sticker */}
           <div className="p-3 bg-paper-surface border-2 border-ink rounded-sm shadow-brutal-sm font-handwriting text-base font-bold text-ink text-center transform rotate-1">
-            ✎ "design should feel obvious even when getting there wasn't."
+            {ABOUT_DATA.sticker}
           </div>
         </div>
       </div>

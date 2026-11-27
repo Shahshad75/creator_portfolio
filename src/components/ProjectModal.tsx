@@ -4,6 +4,8 @@ import { X, ArrowUpRight, CheckCircle2, Layers, Cpu, BarChart3 } from 'lucide-re
 import { ProjectItem } from '../types/portfolio';
 import { TapeStrip } from './common/TapeStrip';
 import { StickyNote } from './common/StickyNote';
+import { PosterThumbnail } from './common/PosterThumbnail';
+import { CREATOR } from '../data/portfolioData';
 
 interface ProjectModalProps {
   project: ProjectItem;
@@ -53,7 +55,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
           }}
         >
           {/* Top Decorative Tape */}
-          <TapeStrip color="yellow" position="top-center" rotation="-rotate-1" label="CASE_STUDY_DOSSIER" />
+          <TapeStrip color="yellow" position="top-center" rotation="-rotate-1" label="CONTENT_BREAKDOWN" />
 
           {/* Sticky Header with Close Button */}
           <div className="sticky top-0 z-30 bg-paper-surface/95 backdrop-blur-sm border-b-2 border-ink px-6 py-4 flex items-center justify-between">
@@ -80,10 +82,10 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-mono text-xs uppercase tracking-wider text-ink/60">
-                  DATE: {project.date} // STATUS: SHIPPED
+                  POSTED: {project.date} // STATUS: LIVE
                 </span>
                 <span className="font-handwriting text-lg text-crayon-pink font-bold -rotate-1">
-                  editorial deep dive ✎
+                  behind the post ✎
                 </span>
               </div>
 
@@ -99,37 +101,23 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             {/* Large Visual Placeholder Hero */}
             <div className="relative bg-paper-surface p-4 sm:p-6 border-2 border-ink rounded-sm shadow-brutal">
               <TapeStrip color="pink" position="top-left" rotation="-rotate-6" />
-              <div className="aspect-[16/9] w-full border-2 border-ink/40 bg-paper-dark flex items-center justify-center overflow-hidden">
-                <img
-                  src="/assets/projects/projectPlaceholder.svg"
-                  alt={`${project.title} Hero View`}
-                  className="w-full h-full object-cover"
-                />
-              </div>
+              <a href={project.link} target="_blank" rel="noreferrer" className="block max-w-sm mx-auto">
+                <PosterThumbnail poster={project.poster} handle={CREATOR.handle} />
+              </a>
               <div className="mt-3 flex items-center justify-between font-mono text-xs text-ink/70">
-                <span>[RAW PROJECT ASSET PLACEHOLDER]</span>
-                <span>ASPECT: 16:9 // SCALE: 100%</span>
+                <span>[TAP TO WATCH ON INSTAGRAM]</span>
+                <span>POSTER EDIT OF THE REEL</span>
               </div>
             </div>
 
             {/* Quick Facts Grid */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 bg-paper-surface border-2 border-ink rounded-sm shadow-brutal-sm">
-              <div>
-                <div className="font-mono text-[10px] uppercase text-ink/60 font-bold">ROLE</div>
-                <div className="font-sans text-sm font-bold text-ink">Lead Designer & Prototyper</div>
-              </div>
-              <div>
-                <div className="font-mono text-[10px] uppercase text-ink/60 font-bold">TIMELINE</div>
-                <div className="font-sans text-sm font-bold text-ink">4 Months (2026)</div>
-              </div>
-              <div>
-                <div className="font-mono text-[10px] uppercase text-ink/60 font-bold">TEAM</div>
-                <div className="font-sans text-sm font-bold text-ink">3 Eng, 1 PM, Myself</div>
-              </div>
-              <div>
-                <div className="font-mono text-[10px] uppercase text-ink/60 font-bold">PLATFORM</div>
-                <div className="font-sans text-sm font-bold text-ink">Desktop & Mobile Web</div>
-              </div>
+              {project.facts.map((f) => (
+                <div key={f.label}>
+                  <div className="font-mono text-[10px] uppercase text-ink/60 font-bold">{f.label}</div>
+                  <div className="font-sans text-sm font-bold text-ink">{f.value}</div>
+                </div>
+              ))}
             </div>
 
             {/* Problem & Approach (Editorial Two Column) */}
@@ -137,40 +125,34 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
               {/* The Problem */}
               <div className="p-6 bg-paper-surface border-2 border-ink rounded-sm shadow-brutal space-y-3">
                 <div className="font-mono text-xs uppercase font-bold text-crayon-pink">
-                  // 01 THE CHALLENGE
+                  // 01 THE IDEA
                 </div>
                 <h3 className="font-sans text-xl font-bold text-ink">
-                  Untangling confusing user friction
+                  Where it started
                 </h3>
                 <p className="font-sans text-sm text-ink-light leading-relaxed">
                   {project.problem}
                 </p>
-                <div className="p-3 bg-red-50 border border-red-200 text-xs font-mono text-red-700">
-                  ⚠️ FRICTION: Fragmented flows caused high abandonment rates on the core task.
-                </div>
               </div>
 
               {/* The Approach */}
               <div className="p-6 bg-paper-surface border-2 border-ink rounded-sm shadow-brutal space-y-3">
                 <div className="font-mono text-xs uppercase font-bold text-crayon-blue">
-                  // 02 MY APPROACH
+                  // 02 THE CONCEPT
                 </div>
                 <h3 className="font-sans text-xl font-bold text-ink">
-                  Grounding design in user context
+                  How I made it
                 </h3>
                 <p className="font-sans text-sm text-ink-light leading-relaxed">
                   {project.approach}
                 </p>
-                <div className="p-3 bg-blue-50 border border-blue-200 text-xs font-mono text-blue-700">
-                  💡 SOLUTION: Built a shared component architecture with zero cognitive clutter.
-                </div>
               </div>
             </div>
 
             {/* Process Checklist */}
             <div className="p-6 bg-paper-surface border-2 border-ink rounded-sm shadow-brutal">
               <div className="font-mono text-xs uppercase font-bold text-ink/60 mb-4">
-                // 03 DISCOVERY & EXECUTION PIPELINE
+                // 03 FROM IDEA TO POST
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {project.process.map((step, idx) => (
@@ -188,7 +170,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             {project.metrics && (
               <div className="p-6 bg-crayon-yellow border-2 border-ink rounded-sm shadow-brutal">
                 <div className="font-mono text-xs uppercase font-bold text-ink/70 mb-2">
-                  // 04 MEASURED IMPACT & RESULTS
+                  // 04 RESULTS
                 </div>
                 <h3 className="font-sans text-2xl font-black text-ink mb-4">
                   {project.result}
@@ -207,7 +189,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             {/* Technology Stack Pills */}
             <div>
               <div className="font-mono text-xs uppercase font-bold text-ink/60 mb-3">
-                // 05 ARCHITECTURAL TOOLING & STACK
+                // 05 GEAR, APPS & FORMATS
               </div>
               <div className="flex flex-wrap gap-2">
                 {project.technologies.map((t) => (
@@ -223,15 +205,21 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
             {/* Close Button / Bottom CTA */}
             <div className="pt-6 border-t-2 border-ink/20 flex flex-wrap items-center justify-between gap-4">
-              <span className="font-handwriting text-xl text-ink font-bold">
-                end of case study dossier ✎
-              </span>
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center space-x-2 px-5 py-3 bg-insta-gradient text-white border-2 border-ink font-mono text-xs font-bold uppercase tracking-wider rounded-sm shadow-brutal"
+              >
+                <span>WATCH ON INSTAGRAM</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
 
               <button
                 onClick={onClose}
                 className="px-6 py-3 bg-ink text-paper-surface border-2 border-ink font-mono text-xs font-bold uppercase tracking-wider rounded-sm shadow-brutal hover:bg-crayon-pink transition-colors"
               >
-                CLOSE DOSSIER [ESC]
+                CLOSE [ESC]
               </button>
             </div>
           </div>

@@ -5,19 +5,19 @@ import { HandDrawnStar } from './common/HandDoodles';
 
 export const Capabilities: React.FC = () => {
   return (
-    <section className="py-16 md:py-24 px-4 md:px-8 max-w-6xl mx-auto">
+    <section id="content" className="py-16 md:py-24 px-4 md:px-8 max-w-6xl mx-auto">
       {/* Header with playful label */}
       <div className="flex flex-wrap items-center justify-between gap-4 mb-10 pb-4 border-b-2 border-ink/20">
         <div>
           <span className="font-mono text-xs uppercase tracking-widest font-bold text-ink/60">
-            [CAPABILITIES MATRIX]
+            [CONTENT FORMATS]
           </span>
           <h2 className="font-sans text-2xl sm:text-3xl md:text-4xl font-black uppercase text-ink mt-1">
-            WHAT I BRING TO THE TABLE
+            WHAT I CREATE
           </h2>
         </div>
         <div className="font-handwriting text-xl text-ink/70 flex items-center space-x-2">
-          <span>tactile paper strips</span>
+          <span>made for the feed</span>
           <HandDrawnStar size={20} color="#ff4d8d" />
         </div>
       </div>
@@ -35,7 +35,7 @@ export const Capabilities: React.FC = () => {
             <div className="w-2.5 h-2.5 rounded-full bg-paper-surface border border-ink absolute top-3 right-3"></div>
 
             <div className="font-mono text-xs font-bold opacity-75 tracking-wider mb-2">
-              CAPABILITY {cap.number}
+              FORMAT {cap.number}
             </div>
 
             <h3 className="font-sans text-3xl font-black tracking-tight mb-2 uppercase">
@@ -47,7 +47,7 @@ export const Capabilities: React.FC = () => {
             </p>
 
             <div className="mt-4 font-mono text-[10px] uppercase tracking-widest font-bold opacity-60">
-              // READY TO SHIP
+              // POSTED WEEKLY
             </div>
           </motion.div>
         ))}

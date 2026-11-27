@@ -1,25 +1,26 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Sparkles, ArrowUpRight } from 'lucide-react';
-import { EXPERIMENTS_DATA } from '../data/portfolioData';
+import { ArrowUpRight } from 'lucide-react';
+import { EXPERIMENTS_DATA, CREATOR } from '../data/portfolioData';
 import { TapeStrip } from './common/TapeStrip';
 import { HandDrawnStar } from './common/HandDoodles';
+import { PosterThumbnail } from './common/PosterThumbnail';
 
 export const Experiments: React.FC = () => {
   return (
-    <section id="playground" className="py-20 md:py-28 px-4 md:px-8 max-w-6xl mx-auto">
+    <section id="series" className="py-20 md:py-28 px-4 md:px-8 max-w-6xl mx-auto">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 pb-4 border-b-2 border-ink/20">
         <div>
           <span className="font-handwriting text-2xl md:text-3xl font-bold text-crayon-pink block transform -rotate-1">
-            playground & prototypes
+            on repeat
           </span>
           <h2 className="font-sans text-3xl sm:text-4xl md:text-5xl font-black uppercase text-ink mt-1">
-            MORE THINGS // ARCHIVE
+            CONTENT SERIES
           </h2>
         </div>
         <div className="font-mono text-xs uppercase font-bold text-ink/60 flex items-center space-x-2">
-          <span>CREATIVE LAB EXPLORATIONS</span>
+          <span>RECURRING FORMATS</span>
           <HandDrawnStar size={20} color="#ff4d8d" />
         </div>
       </div>
@@ -27,8 +28,11 @@ export const Experiments: React.FC = () => {
       {/* Grid of 4 Small Experiment Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {EXPERIMENTS_DATA.map((exp, idx) => (
-          <motion.div
+          <motion.a
             key={exp.id}
+            href={exp.link}
+            target="_blank"
+            rel="noreferrer"
             data-cursor="view"
             whileHover={{ y: -6, scale: 1.02 }}
             transition={{ type: 'spring', stiffness: 350, damping: 20 }}
@@ -45,7 +49,7 @@ export const Experiments: React.FC = () => {
               {/* Card Meta */}
               <div className="flex items-center justify-between border-b border-ink/10 pb-2 mb-3">
                 <span className="font-mono text-[10px] font-bold text-crayon-pink uppercase tracking-widest">
-                  LAB {exp.number} //
+                  SERIES {exp.number} //
                 </span>
                 <span className="font-mono text-[10px] text-ink/50">
                   {exp.year}
@@ -61,11 +65,8 @@ export const Experiments: React.FC = () => {
               </p>
 
               {/* Mockup Canvas Placeholder Area */}
-              <div className="w-full aspect-video bg-paper-dark border border-ink/30 rounded-sm mb-4 flex flex-col items-center justify-center p-2 text-center">
-                <Sparkles className="w-5 h-5 text-ink/40 mb-1" />
-                <span className="font-mono text-[9px] uppercase font-bold text-ink/70">
-                  [INTERACTIVE CANVAS]
-                </span>
+              <div className="mb-4">
+                <PosterThumbnail poster={exp.poster} handle={CREATOR.handle} />
               </div>
             </div>
 
@@ -76,7 +77,7 @@ export const Experiments: React.FC = () => {
               </span>
               <ArrowUpRight className="w-4 h-4 text-ink shrink-0" />
             </div>
-          </motion.div>
+          </motion.a>
         ))}
       </div>
     </section>

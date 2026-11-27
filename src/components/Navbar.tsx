@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ArrowUpRight, Sparkles } from 'lucide-react';
 import { DoodleRays } from './common/HandDoodles';
+import { CREATOR } from '../data/portfolioData';
 
 export const Navbar: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -19,8 +20,10 @@ export const Navbar: React.FC = () => {
   const navLinks = [
     { label: 'HOME', href: '#hero', id: 'home' },
     { label: 'ABOUT', href: '#about', id: 'about' },
+    { label: 'CONTENT', href: '#content', id: 'content' },
     { label: 'WORK', href: '#work', id: 'work' },
-    { label: 'PLAYGROUND', href: '#playground', id: 'playground' },
+    { label: 'COLLABS', href: '#collabs', id: 'collabs' },
+    { label: 'BOOK ME', href: '#book', id: 'book' },
     { label: 'CONTACT', href: '#contact', id: 'contact' },
   ];
 
@@ -37,10 +40,10 @@ export const Navbar: React.FC = () => {
           >
             <span className="w-2.5 h-2.5 rounded-full bg-crayon-pink border border-ink"></span>
             <span className="font-mono text-xs sm:text-sm font-bold tracking-wider text-ink uppercase">
-              MUHAMMAD FEROS
+              {CREATOR.displayName}
             </span>
             <span className="hidden sm:inline font-handwriting text-xs text-ink/60 -rotate-2">
-              (portfolio)
+              (creator)
             </span>
           </motion.a>
 
@@ -84,7 +87,7 @@ export const Navbar: React.FC = () => {
             >
               <Sparkles className="w-3.5 h-3.5 text-ink" />
               <span className="font-mono text-xs font-bold tracking-wider text-ink uppercase">
-                LET'S TALK
+                LET'S COLLAB
               </span>
               <ArrowUpRight className="w-3.5 h-3.5 text-ink" />
             </motion.a>
@@ -133,7 +136,7 @@ export const Navbar: React.FC = () => {
                 onClick={() => setMobileMenuOpen(false)}
                 className="mt-2 py-2.5 text-center bg-crayon-yellow text-ink border-2 border-ink rounded-sm shadow-brutal-sm font-mono text-xs font-bold tracking-wider"
               >
-                LET'S TALK ↗
+                LET'S COLLAB ↗
               </a>
             </div>
           </motion.div>
