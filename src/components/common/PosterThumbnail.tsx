@@ -41,6 +41,29 @@ const Rays: React.FC<{ className?: string }> = ({ className = '' }) => (
  * Font sizes use container units so it scales from small cards to the modal.
  */
 export const PosterThumbnail: React.FC<PosterThumbnailProps> = ({ poster, handle, className = 'aspect-[4/5]' }) => {
+  if (poster.photo) {
+    // Original photo from the reel — no poster art.
+    return (
+      <div
+        className={`relative w-full overflow-hidden border-[3px] border-ink bg-ink select-none ${className}`}
+        style={{ containerType: 'inline-size' }}
+      >
+        <img src={poster.photo} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+        <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/55 to-transparent pointer-events-none" />
+        {poster.views && (
+          <div
+            className="absolute left-[5%] bottom-[5%] flex items-center gap-[1.2cqw] bg-white text-ink border-2 border-ink rounded-full shadow-brutal-sm"
+            style={{ padding: '1.4cqw 3cqw' }}
+          >
+            <Play className="fill-crayon-pink text-crayon-pink" style={{ width: '4cqw', height: '4cqw' }} />
+            <span className="font-display" style={{ fontSize: '5cqw' }}>{poster.views}</span>
+            <span className="font-mono font-bold uppercase" style={{ fontSize: '3.2cqw' }}>views</span>
+          </div>
+        )}
+      </div>
+    );
+  }
+
   return (
     <div
       className={`relative w-full overflow-hidden border-[3px] border-ink select-none ${className}`}

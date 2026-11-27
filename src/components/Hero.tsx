@@ -106,8 +106,18 @@ export const Hero: React.FC = () => {
                   whileTap={{ scale: 0.96 }}
                   className="inline-flex items-center space-x-2 bg-ink text-paper-surface border-2 border-ink px-4 py-2 rounded-sm shadow-brutal-sm hover:bg-[#FF8FCB] hover:shadow-brutal transition-all font-mono text-xs font-bold uppercase tracking-wider"
                 >
-                  <span>SEE MY CONTENT</span>
+                  <span>SEE MY WORK</span>
                   <span>→</span>
+                </motion.a>
+
+                <motion.a
+                  href="#contact"
+                  data-cursor="open"
+                  whileHover={{ scale: 1.04, y: -1 }}
+                  whileTap={{ scale: 0.96 }}
+                  className="inline-flex items-center space-x-2 bg-crayon-yellow text-ink border-2 border-ink px-4 py-2 rounded-sm shadow-brutal-sm hover:shadow-brutal transition-all font-mono text-xs font-bold uppercase tracking-wider"
+                >
+                  <span>COLLAB WITH ME</span>
                 </motion.a>
 
                 <div className="flex items-center space-x-2">

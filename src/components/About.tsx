@@ -59,7 +59,7 @@ export const About: React.FC = () => {
           {/* Callout Card */}
           <div className="p-4 bg-crayon-tan/30 border-2 border-dashed border-ink/30 rounded-sm flex items-start space-x-3">
             <span className="font-mono text-xs uppercase px-2 py-0.5 bg-crayon-yellow border border-ink font-bold text-ink shrink-0 mt-0.5">
-              CURRENT FOCUS
+              RIGHT NOW
             </span>
             <span className="font-mono text-xs md:text-sm text-ink/80 leading-relaxed">
               {ABOUT_DATA.callout}
@@ -118,6 +118,7 @@ export const About: React.FC = () => {
               id={ABOUT_DATA.photos[0].id}
               label={ABOUT_DATA.photos[0].label}
               caption={ABOUT_DATA.photos[0].caption}
+              src={ABOUT_DATA.photos[0].src}
               aspectRatio="square"
               variant="polaroid"
               tape="pink"
@@ -132,6 +133,7 @@ export const About: React.FC = () => {
               id={ABOUT_DATA.photos[1].id}
               label={ABOUT_DATA.photos[1].label}
               caption={ABOUT_DATA.photos[1].caption}
+              src={ABOUT_DATA.photos[1].src}
               aspectRatio="video"
               variant="polaroid"
               tape="yellow"

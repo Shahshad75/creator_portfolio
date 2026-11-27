@@ -10,6 +10,8 @@ export interface PosterData {
   tagline: string;
   /** Cut-out PNG (transparent background) in public/assets/cutouts/ */
   cutout: string;
+  /** Original photo (a frame from the reel). When set, the card shows this instead of the poster art. */
+  photo?: string;
   /** View count badge, e.g. "1.4M". */
   views?: string;
 }

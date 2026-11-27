@@ -17,11 +17,19 @@ const colorMap = {
 };
 
 const positionMap = {
-  'top-left': '-top-3 -left-3 rotate-[-12deg]',
-  'top-right': '-top-3 -right-3 rotate-[14deg]',
-  'top-center': '-top-3 left-1/2 -translate-x-1/2 rotate-[-1deg]',
-  'bottom-left': '-bottom-3 -left-3 rotate-[8deg]',
-  'bottom-right': '-bottom-3 -right-3 rotate-[-10deg]',
+  'top-left': '-top-3 -left-3',
+  'top-right': '-top-3 -right-3',
+  'top-center': '-top-3 left-1/2 -translate-x-1/2',
+  'bottom-left': '-bottom-3 -left-3',
+  'bottom-right': '-bottom-3 -right-3',
+};
+
+const defaultRotation = {
+  'top-left': 'rotate-[-12deg]',
+  'top-right': 'rotate-[14deg]',
+  'top-center': 'rotate-[-1deg]',
+  'bottom-left': 'rotate-[8deg]',
+  'bottom-right': 'rotate-[-10deg]',
 };
 
 export const TapeStrip: React.FC<TapeStripProps> = ({
@@ -36,7 +44,7 @@ export const TapeStrip: React.FC<TapeStripProps> = ({
 
   return (
     <div
-      className={`absolute z-20 h-6 px-4 flex items-center justify-center tape-polygon-1 shadow-tape backdrop-blur-[1px] pointer-events-none select-none ${chosenColor} ${rotation || chosenPos} ${className}`}
+      className={`absolute z-20 h-6 px-4 flex items-center justify-center tape-polygon-1 shadow-tape backdrop-blur-[1px] pointer-events-none select-none ${chosenColor} ${chosenPos} ${rotation || defaultRotation[position]} ${className}`}
       style={{
         minWidth: label ? 'auto' : '5rem',
       }}

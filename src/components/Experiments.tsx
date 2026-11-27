@@ -8,19 +8,19 @@ import { PosterThumbnail } from './common/PosterThumbnail';
 
 export const Experiments: React.FC = () => {
   return (
-    <section id="series" className="py-20 md:py-28 px-4 md:px-8 max-w-6xl mx-auto">
+    <section id="hits" className="py-20 md:py-28 px-4 md:px-8 max-w-6xl mx-auto">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 pb-4 border-b-2 border-ink/20">
         <div>
           <span className="font-handwriting text-2xl md:text-3xl font-bold text-crayon-pink block transform -rotate-1">
-            on repeat
+            most reached
           </span>
           <h2 className="font-sans text-3xl sm:text-4xl md:text-5xl font-black uppercase text-ink mt-1">
-            CONTENT SERIES
+            THE HITS
           </h2>
         </div>
         <div className="font-mono text-xs uppercase font-bold text-ink/60 flex items-center space-x-2">
-          <span>RECURRING FORMATS</span>
+          <span>TOP REELS BY REACH</span>
           <HandDrawnStar size={20} color="#ff4d8d" />
         </div>
       </div>
@@ -49,7 +49,7 @@ export const Experiments: React.FC = () => {
               {/* Card Meta */}
               <div className="flex items-center justify-between border-b border-ink/10 pb-2 mb-3">
                 <span className="font-mono text-[10px] font-bold text-crayon-pink uppercase tracking-widest">
-                  SERIES {exp.number} //
+                  #{exp.number} //
                 </span>
                 <span className="font-mono text-[10px] text-ink/50">
                   {exp.year}

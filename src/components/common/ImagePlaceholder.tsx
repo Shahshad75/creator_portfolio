@@ -12,6 +12,8 @@ interface ImagePlaceholderProps {
   tapePosition?: 'top-left' | 'top-right' | 'top-center' | 'bottom-left' | 'bottom-right';
   variant?: 'polaroid' | 'blueprint' | 'minimal' | 'photo';
   rotation?: string;
+  /** Real photo — when set, it replaces the placeholder canvas. */
+  src?: string;
 }
 
 export const ImagePlaceholder: React.FC<ImagePlaceholderProps> = ({
@@ -24,6 +26,7 @@ export const ImagePlaceholder: React.FC<ImagePlaceholderProps> = ({
   tapePosition = 'top-right',
   variant = 'polaroid',
   rotation = '',
+  src,
 }) => {
   const aspectClass = {
     square: 'aspect-square',
@@ -40,6 +43,11 @@ export const ImagePlaceholder: React.FC<ImagePlaceholderProps> = ({
         {tape !== 'none' && <TapeStrip color={tape} position={tapePosition} />}
         
         {/* Visual photo canvas area */}
+        {src ? (
+          <div className={`w-full ${aspectClass} border-2 border-ink/40 overflow-hidden`}>
+            <img src={src} alt={caption || label} loading="lazy" className="w-full h-full object-cover" />
+          </div>
+        ) : (
         <div
           className={`w-full ${aspectClass} bg-paper-dark border-2 border-ink/40 relative overflow-hidden flex flex-col items-center justify-center p-4`}
           style={{
@@ -71,6 +79,7 @@ export const ImagePlaceholder: React.FC<ImagePlaceholderProps> = ({
             </span>
           </div>
         </div>
+        )}
 
         {/* Polaroid handwritten caption */}
         {caption && (

@@ -4,11 +4,11 @@ import { CustomCursor } from './components/common/CustomCursor';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
-import { Capabilities } from './components/Capabilities';
 import { FeaturedWork } from './components/FeaturedWork';
 import { TrustedSection } from './components/TrustedSection';
 import { Experiments } from './components/Experiments';
 import { Skills } from './components/Skills';
+import { Reach } from './components/Reach';
 import { BookingSections } from './components/booking/BookingSections';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
@@ -29,7 +29,7 @@ export const App: React.FC = () => {
       <main className="relative z-10">
         <Hero />
         <About />
-        <Capabilities />
+        <Reach />
         <FeaturedWork />
         <TrustedSection />
         <Experiments />
